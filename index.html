@@ -21,36 +21,38 @@
         justify-content: center;
         align-items: center;
         height: 100vh;
-        background-color: #0a0a0a;
+        background-color: #0a120e;
         font-family: "Press Start 2P", cursive;
         color: #fff;
         overflow: hidden;
       }
       canvas {
-        background-color: #000;
-        border: 4px solid #7df9ff;
-        box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+        background-color: #041008;
+        border: 4px solid #9eff6e;
+        box-shadow: 0 0 12px rgba(158, 255, 110, 0.4);
       }
       #game-container {
         text-align: center;
       }
       h1 {
-        color: #7df9ff;
-        text-shadow: 0 0 8px #7df9ff, 0 0 18px #ff00ff;
+        color: #9eff6e;
+        text-shadow:
+          0 0 8px #9eff6e,
+          0 0 18px #ff9f1c;
         margin-bottom: 10px;
       }
       #credit-line {
         margin: 0 0 18px;
-        color: #ffd166;
+        color: #ffc857;
         font-size: 12px;
-        text-shadow: 0 0 8px rgba(255, 209, 102, 0.85);
+        text-shadow: 0 0 8px rgba(255, 200, 87, 0.85);
       }
     </style>
   </head>
   <body>
     <div id="game-container">
       <h1 id="game-title">Neon Breakout</h1>
-      <p id="credit-line">Created by Oscar Mejia & Emmanuel Babayemi</p>
+      <p id="credit-line">Created by Oscar Mejia</p>
       <canvas id="gameCanvas"></canvas>
     </div>
     <script>
@@ -110,9 +112,9 @@
       const POWER_UP_DROP_CHANCE = 0.3;
       const POWER_UP_DURATION = 10000;
       const POWER_UP_DEFS = {
-        wider: { label: "W", name: "Wider Paddle", color: "#00e5ff" },
-        slow: { label: "S", name: "Slow Ball", color: "#8cff66" },
-        sticky: { label: "T", name: "Sticky Paddle", color: "#ff66ff" },
+        wider: { label: "W", name: "Wider Paddle", color: "#39ff14" },
+        slow: { label: "S", name: "Slow Ball", color: "#7ec8ff" },
+        sticky: { label: "T", name: "Sticky Paddle", color: "#ff9f1c" },
       };
       const activeEffects = {
         widerUntil: 0,
@@ -132,7 +134,7 @@
         speed: 8,
         dx: 0,
         draw() {
-          const paddleColor = activeEffects.stickyReady ? "#ff66ff" : "#00ffff";
+          const paddleColor = activeEffects.stickyReady ? "#ff9f1c" : "#9eff6e";
           ctx.fillStyle = paddleColor;
           ctx.shadowBlur = 16;
           ctx.shadowColor = paddleColor;
@@ -162,9 +164,9 @@
         draw() {
           ctx.beginPath();
           ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-          ctx.fillStyle = "#ffff00";
+          ctx.fillStyle = "#fff5c0";
           ctx.shadowBlur = 16;
-          ctx.shadowColor = "#ffff00";
+          ctx.shadowColor = "#fff5c0";
           ctx.fill();
           ctx.closePath();
           ctx.shadowBlur = 0;
@@ -226,12 +228,12 @@
         offsetX: 45,
         offsetY: 60,
         colors: [
-          "#ff0000",
-          "#ff7f00",
-          "#ffff00",
-          "#00ff00",
-          "#0000ff",
-          "#8b00ff",
+          "#e63946",
+          "#f4a261",
+          "#e9c46a",
+          "#2a9d8f",
+          "#457b9d",
+          "#e76f51",
         ],
       };
       function createBricks(currentLevel) {
@@ -294,18 +296,14 @@
       function qualifiesForHighScore(finalScore) {
         return (
           finalScore > 0 &&
-          (
-            highScores.length < MAX_HIGH_SCORES ||
-            finalScore > highScores[highScores.length - 1].score
-          )
+          (highScores.length < MAX_HIGH_SCORES ||
+            finalScore > highScores[highScores.length - 1].score)
         );
       }
       function recordHighScore(finalScore) {
         if (!qualifiesForHighScore(finalScore)) return;
         const initials =
-          (
-            prompt("New top score! Enter up to 3 initials:", "AAA") || "???"
-          )
+          (prompt("New top score! Enter up to 3 initials:", "AAA") || "???")
             .toUpperCase()
             .replace(/[^A-Z0-9]/g, "")
             .slice(0, 3) || "???";
@@ -315,7 +313,9 @@
         saveHighScores();
       }
       function getBallTargetSpeed() {
-        return activeEffects.slowUntil > Date.now() ? ball.speed * 0.7 : ball.speed;
+        return activeEffects.slowUntil > Date.now()
+          ? ball.speed * 0.7
+          : ball.speed;
       }
       function setBallVelocity(dx, dy) {
         const magnitude = Math.hypot(dx, dy) || 1;
@@ -500,13 +500,13 @@
       }
       // --- Drawing / Rendering ---
       function drawBackdrop() {
-        ctx.fillStyle = "#050505";
+        ctx.fillStyle = "#041008";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.save();
         ctx.globalAlpha = 0.18;
-        ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+        ctx.fillStyle = "rgba(158, 255, 110, 0.12)";
         ctx.shadowBlur = 120;
-        ctx.shadowColor = "rgba(255, 255, 255, 0.9)";
+        ctx.shadowColor = "rgba(158, 255, 110, 0.7)";
         ctx.beginPath();
         ctx.ellipse(
           canvas.width / 2,
@@ -537,14 +537,20 @@
 
         ctx.font = '12px "Press Start 2P"';
         ctx.textAlign = "left";
-        ctx.fillStyle = "#ffd166";
+        ctx.fillStyle = "#ffc857";
         ctx.fillText(
-          powerLabels.length ? `Power: ${powerLabels.join(" | ")}` : "Power: None",
+          powerLabels.length
+            ? `Power: ${powerLabels.join(" | ")}`
+            : "Power: None",
           20,
           canvas.height - 18,
         );
         ctx.textAlign = "right";
-        ctx.fillText("P: Pause   Space: Launch", canvas.width - 20, canvas.height - 18);
+        ctx.fillText(
+          "P: Pause   Space: Launch",
+          canvas.width - 20,
+          canvas.height - 18,
+        );
       }
       function drawPowerUps() {
         powerUps.forEach((powerUp) => {
@@ -577,7 +583,7 @@
       }
       function drawLeaderboard(title, startY) {
         ctx.textAlign = "center";
-        ctx.fillStyle = "#7df9ff";
+        ctx.fillStyle = "#9eff6e";
         ctx.font = '16px "Press Start 2P"';
         ctx.fillText(title, canvas.width / 2, startY);
         ctx.fillStyle = "#fff";
@@ -599,17 +605,17 @@
         ctx.fillStyle = "#fff";
         ctx.textAlign = "center";
         ctx.font = '40px "Press Start 2P"';
-        ctx.fillStyle = "#7df9ff";
+        ctx.fillStyle = "#9eff6e";
         ctx.fillText("NEON BREAKOUT", canvas.width / 2, 140);
         ctx.font = '18px "Press Start 2P"';
-        ctx.fillStyle = "#ffd166";
+        ctx.fillStyle = "#ffc857";
         ctx.fillText(`Created by ${AUTHOR_NAME}`, canvas.width / 2, 190);
         ctx.font = '14px "Press Start 2P"';
         ctx.fillStyle = "#fff";
         ctx.fillText("Arrow Keys: Move", canvas.width / 2, 245);
         ctx.fillText("P: Pause / Unpause", canvas.width / 2, 280);
         ctx.fillText("Catch power-ups to gain effects", canvas.width / 2, 315);
-        ctx.fillStyle = "#ffff00";
+        ctx.fillStyle = "#fff5c0";
         ctx.fillText("Click to Start", canvas.width / 2, 360);
         drawLeaderboard("TOP 5 HIGH SCORES", 430);
       }
@@ -617,34 +623,42 @@
         drawBackdrop();
         ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#ff0000";
+        ctx.fillStyle = "#e63946";
         ctx.textAlign = "center";
         ctx.font = '50px "Press Start 2P"';
         ctx.fillText("GAME OVER", canvas.width / 2, 150);
         ctx.fillStyle = "#fff";
         ctx.font = '18px "Press Start 2P"';
         ctx.fillText(`Final Score: ${score}`, canvas.width / 2, 220);
-        ctx.fillStyle = "#ffd166";
-        ctx.fillText(`Thanks for playing, ${AUTHOR_NAME}!`, canvas.width / 2, 265);
+        ctx.fillStyle = "#ffc857";
+        ctx.fillText(
+          `Thanks for playing, ${AUTHOR_NAME}!`,
+          canvas.width / 2,
+          265,
+        );
         drawLeaderboard("LEADERBOARD", 330);
-        ctx.fillStyle = "#ffff00";
+        ctx.fillStyle = "#fff5c0";
         ctx.fillText("Click to Play Again", canvas.width / 2, 560);
       }
       function drawPausedOverlay() {
         ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.textAlign = "center";
-        ctx.fillStyle = "#ffff00";
+        ctx.fillStyle = "#fff5c0";
         ctx.font = '42px "Press Start 2P"';
         ctx.fillText("PAUSED", canvas.width / 2, canvas.height / 2);
         ctx.fillStyle = "#fff";
         ctx.font = '14px "Press Start 2P"';
-        ctx.fillText("Press P to continue", canvas.width / 2, canvas.height / 2 + 45);
+        ctx.fillText(
+          "Press P to continue",
+          canvas.width / 2,
+          canvas.height / 2 + 45,
+        );
       }
       function drawStickyHint() {
         if (!ball.stuckToPaddle) return;
         ctx.textAlign = "center";
-        ctx.fillStyle = "#ff66ff";
+        ctx.fillStyle = "#ff9f1c";
         ctx.font = '14px "Press Start 2P"';
         ctx.fillText(
           "Sticky catch! Press Space to launch",
